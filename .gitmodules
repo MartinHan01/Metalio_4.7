@@ -1,0 +1,16 @@
+[submodule "buildroot"]
+	path = buildroot
+	url = https://gitlab.com/buildroot.org/buildroot.git
+	branch = 2025.02.x
+[submodule "u-boot"]
+	path = u-boot
+	url = https://github.com/espressif/u-boot.git
+	branch = integration/v2024.07-esp32s31
+[submodule "linux_Metalio_4.7"]
+	path = linux_Metalio_4.7
+	url = git@github.com:MartinHan01/linux_Metalio_4.7.git
+	branch = integration/v6.18-esp32s31
+[submodule "esp-buildroot-external"]
+	path = esp-buildroot-external
+	url = git@github.com:MartinHan01/esp-buildroot-external.git
+	branch = buildroot/v2025.02-esp32s31

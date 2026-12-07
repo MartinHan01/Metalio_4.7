@@ -1,0 +1,13 @@
+# 构建产物（7G+，含 host 工具链与根文件系统）
+/buildroot-out/
+
+# 参照项目：ESP-IDF 产品栈，独立仓库，不纳入本工作区
+/Metalio-E-INK4-Plus/
+
+# 日志与临时文件
+*.log
+.cache/
+
+# macOS 残留（本目录由 macOS 侧拷贝而来）
+.DS_Store
+._*
