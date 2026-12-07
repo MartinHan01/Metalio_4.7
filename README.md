@@ -35,6 +35,13 @@ cd Metalio_4.7
 git submodule update --init --recursive
 ```
 
+子模块使用 SSH 地址（`git@github.com:...`）。没有配置 SSH key 的环境，先临时把
+SSH 地址改写成 HTTPS 再克隆：
+
+```bash
+git config --global url."https://github.com/".insteadOf "git@github.com:"
+```
+
 ### 依赖
 
 - 主机：`make gcc g++ bison flex rsync bc cpio unzip file python3 perl patch wget`
