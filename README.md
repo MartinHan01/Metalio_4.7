@@ -88,6 +88,26 @@ git submodule update --remote buildroot u-boot
 git add buildroot u-boot && git commit -m "bump(upstream): buildroot/u-boot"
 ```
 
+### 编译数据库（VSCode 跳转）
+
+`compile_commands.json` 默认不生成。需要内核代码跳转时：
+
+```bash
+./build-linux-local.sh --compile-db      # 等价 GEN_COMPILE_DB=1 ./build-linux-local.sh
+```
+
+构建结束后会按 Buildroot 内核的 `.config`，在 `linux_Metalio_4.7/build`
+里做一次增量索引构建，并生成 `linux_Metalio_4.7/compile_commands.json`
+（链接到 `build/compile_commands.json`）。数据库指向真实源码，包含
+`samples/` 等按配置启用的模块。首次开启会完整编译一次索引树，之后只编译改动的文件。
+
+VSCode 直接打开 `linux_Metalio_4.7/` 即可自动发现；如果打开的是伞仓根目录，
+需要在 `.vscode/settings.json` 里指定：
+
+```json
+{ "C_Cpp.default.compileCommands": "${workspaceFolder}/linux_Metalio_4.7/compile_commands.json" }
+```
+
 规则：**子模块先 push，再回伞仓 `git add`**，避免伞仓指向一个别人拉不到的提交。
 
 ## 当前锁定的版本
